@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bake Spot Qatar | Surprise Gifts & Cakes</title>
+  <style>
+    :root{
+      --bg:#fff8fb; --card:#fff; --text:#1f2937; --muted:#6b7280;
+      --line:#f1d5e6; --accent:#e91e63; --accent2:#25D366;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+    header{background:linear-gradient(135deg,#ffe3ef,#fff7fb);padding:28px 18px;border-bottom:1px solid var(--line);text-align:center}
+    h1{margin:0 0 8px;font-size:30px}
+    .sub{color:var(--muted);max-width:800px;margin:0 auto}
+    .wrap{max-width:1100px;margin:0 auto;padding:20px}
+    .notice{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:18px 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:18px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 22px rgba(0,0,0,.04)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#fff1f7;color:#b0004f;font-size:12px;margin:2px 5px 6px 0}
+    .cat{font-size:12px;color:#9b4d70;font-weight:bold;text-transform:uppercase;letter-spacing:.04em}
+    h3{margin:8px 0 10px;font-size:20px}
+    p{margin:8px 0}.muted{color:var(--muted)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .btn{border:none;border-radius:12px;padding:11px 14px;text-decoration:none;display:inline-block;font-weight:bold;cursor:pointer}
+    .btn-pink{background:var(--accent);color:white}.btn-green{background:var(--accent2);color:white}
+    .section-title{margin-top:28px}
+    form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px}
+    .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    label{font-size:13px;font-weight:bold;margin-bottom:6px;display:block}
+    input,select,textarea{width:100%;padding:11px 12px;border:1px solid #e5c9d7;border-radius:12px;font:inherit;background:#fff}
+    textarea{min-height:100px;resize:vertical}
+    footer{text-align:center;color:var(--muted);padding:28px 16px 40px}
+    .topbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:15px}
+    .small{font-size:13px}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bake Spot Qatar</h1>
+    <p class="sub">Surprise Gifts & Cakes Delivery All Over Qatar</p>
+    <div class="topbar">
+      <span class="pill">No prices shown</span>
+      <span class="pill">Custom combos available</span>
+      <span class="pill">Order on WhatsApp</span>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="notice">
+      <strong>How it works:</strong> Choose your gift idea, fill the short form, then tap WhatsApp. The message will open with all customer details.
+    </div>
+
+    <h2 class="section-title">Featured Items</h2>
+    <div class="grid" id="productGrid"></div>
+
+    <h2 class="section-title">Order Form</h2>
+    <form id="orderForm">
+      <div class="form-grid">
+        <div><label for="customerName">Customer Name</label><input id="customerName" placeholder="Your name" /></div>
+        <div><label for="customerNumber">Customer WhatsApp</label><input id="customerNumber" placeholder="974XXXXXXXX" /></div>
+        <div><label for="receiverName">Receiver Name</label><input id="receiverName" placeholder="Receiver name" /></div>
+        <div><label for="receiverNumber">Receiver Contact Number</label><input id="receiverNumber" placeholder="Receiver number" /></div>
+        <div><label for="occasion">Occasion</label>
+          <select id="occasion">
+            <option value="">Select occasion</option><option>Birthday</option><option>Anniversary</option><option>Love Surprise</option>
+            <option>Baby Welcome</option><option>Congratulations</option><option>Custom</option>
+          </select>
+        </div>
+        <div><label for="deliveryDate">Delivery Date</label><input id="deliveryDate" type="date" /></div>
+        <div><label for="deliveryTime">Preferred Time</label><input id="deliveryTime" placeholder="e.g. 6 PM to 8 PM" /></div>
+        <div><label for="location">Delivery Location</label><input id="location" placeholder="Doha / Wakrah / etc." /></div>
+        <div><label for="budget">Budget</label><input id="budget" placeholder="e.g. 150 QAR" /></div>
+        <div><label for="selectedItems">Selected Items</label><input id="selectedItems" placeholder="Products you want" /></div>
+        <div><label for="cakeMessage">Cake / Card Message</label><input id="cakeMessage" placeholder="Write message" /></div>
+        <div><label for="videoNeeded">Need Photo / Video?</label>
+          <select id="videoNeeded"><option value="">Select</option><option>Yes</option><option>No</option></select>
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <label for="notes">Special Instructions</label>
+        <textarea id="notes" placeholder="Any special note, color theme, timing, hidden surprise, etc."></textarea>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-green" onclick="sendWhatsApp()">Send Order to WhatsApp</button>
+        <button type="reset" class="btn btn-pink">Clear Form</button>
+      </div>
+      <p class="small muted">Before sharing this website, replace the WhatsApp number in the file with your own number.</p>
+    </form>
+  </div>
+
+  <footer>Built for Bake Spot Qatar — simple no-price catalog with WhatsApp ordering.</footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "97470682055";
+    const products = [
+      {name:"Bento Cake",category:"Cakes",desc:"Cute customized mini cake for birthdays and small surprises.",tags:["Birthday","Anniversary","Budget Friendly"]},
+      {name:"Heart Shape Anniversary Cake",category:"Cakes",desc:"Romantic customized cake with topper options.",tags:["Anniversary","Premium","Love"]},
+      {name:"Red Rose Bouquet",category:"Flower Bouquets",desc:"Elegant red rose bouquet for romantic surprises.",tags:["Flowers","Anniversary","Standard"]},
+      {name:"Ferrero Chocolate Bouquet",category:"Chocolate Bouquets",desc:"Chocolate bouquet ideal for birthdays and special moments.",tags:["Chocolate","Birthday","Gift"]},
+      {name:"Premium Celebration Hamper",category:"Hampers",desc:"Hamper with chocolates, flowers, card, and decor touches.",tags:["Hamper","Luxury","Celebration"]},
+      {name:"Balloon Bouquet",category:"Balloons",desc:"Simple balloon bouquet add-on for any gift order.",tags:["Balloons","Add-on","Fun"]},
+      {name:"Perfume Gift Combo",category:"Perfumes",desc:"Perfume with bouquet and card for premium gifting.",tags:["Perfume","Luxury","Premium"]},
+      {name:"Cake + Bouquet + Balloons Combo",category:"Combo Surprises",desc:"Best-selling ready combo for birthdays and anniversaries.",tags:["Combo","Best Seller","Premium"]},
+      {name:"Custom Surprise Request",category:"Custom Orders",desc:"Tell us your occasion, budget, and idea. We will suggest the best combo.",tags:["Custom","Flexible","Quote"]}
+    ];
+    const grid = document.getElementById("productGrid");
+    products.forEach((p) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = '<div class="cat">'+p.category+'</div><h3>'+p.name+'</h3><p>'+p.desc+'</p><div>'+p.tags.map(t => '<span class="pill">'+t+'</span>').join('')+'</div><div class="actions"><button class="btn btn-pink" type="button" onclick="chooseProduct(\''+p.name.replace(/'/g,"\\'")+'\')">Select this item</button><button class="btn btn-green" type="button" onclick="quickWhatsApp(\''+p.name.replace(/'/g,"\\'")+'\')">WhatsApp now</button></div>';
+      grid.appendChild(card);
+    });
+    function chooseProduct(name){
+      const field = document.getElementById("selectedItems");
+      if(field.value.trim() === "") field.value = name;
+      else if(!field.value.includes(name)) field.value = field.value + ", " + name;
+      window.scrollTo({ top: document.getElementById("orderForm").offsetTop - 10, behavior: "smooth" });
+    }
+    function quickWhatsApp(name){
+      const msg = 'Hi Bake Spot Qatar,%0A%0AI want to order: ' + encodeURIComponent(name) + '%0A%0APlease share details and quote.';
+      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + msg, '_blank');
+    }
+    function sendWhatsApp(){
+      const vals = {
+        customerName: document.getElementById("customerName").value,
+        customerNumber: document.getElementById("customerNumber").value,
+        receiverName: document.getElementById("receiverName").value,
+        receiverNumber: document.getElementById("receiverNumber").value,
+        occasion: document.getElementById("occasion").value,
+        deliveryDate: document.getElementById("deliveryDate").value,
+        deliveryTime: document.getElementById("deliveryTime").value,
+        location: document.getElementById("location").value,
+        budget: document.getElementById("budget").value,
+        selectedItems: document.getElementById("selectedItems").value,
+        cakeMessage: document.getElementById("cakeMessage").value,
+        videoNeeded: document.getElementById("videoNeeded").value,
+        notes: document.getElementById("notes").value
+      };
+      const text = `Hi Bake Spot Qatar,
+
+I want to place an order.
+
+Customer Name: ${vals.customerName}
+Customer WhatsApp: ${vals.customerNumber}
+Receiver Name: ${vals.receiverName}
+Receiver Contact: ${vals.receiverNumber}
+Occasion: ${vals.occasion}
+Delivery Date: ${vals.deliveryDate}
+Preferred Time: ${vals.deliveryTime}
+Location: ${vals.location}
+Budget: ${vals.budget}
+Selected Items: ${vals.selectedItems}
+Cake/Card Message: ${vals.cakeMessage}
+Need Photo/Video: ${vals.videoNeeded}
+Special Instructions: ${vals.notes}`;
+      const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
